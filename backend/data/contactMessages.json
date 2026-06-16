@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "msg_1771948023699_ckmhqj8gu",
+    "name": "TestUser2026",
+    "email": "test2026@test.com",
+    "subject": "Regarding updates",
+    "message": "Any updates regarding the patient?",
+    "userId": "698c87e41538c50591ea185f",
+    "status": "unread",
+    "createdAt": "2026-02-24T15:47:03.699Z"
+  },
+  {
+    "_id": "msg_1772008544922_oo9o623p2",
+    "name": "BS",
+    "email": "bsp@gmail.com",
+    "subject": "Regarding updates",
+    "message": "I need updates",
+    "userId": "698c87e41538c50591ea185f",
+    "status": "unread",
+    "createdAt": "2026-02-25T08:35:44.922Z"
+  },
+  {
+    "_id": "msg_1772089244990_kgivnv64u",
+    "name": "hanu",
+    "email": "hanu@gmail.com",
+    "subject": "Need some info",
+    "message": "I am Hanush",
+    "userId": "698c87e41538c50591ea185f",
+    "status": "unread",
+    "createdAt": "2026-02-26T07:00:44.990Z"
+  },
+  {
+    "_id": "msg_1772431793706_tzsmnh0ba",
+    "name": "bd",
+    "email": "bg@email.com",
+    "subject": "c",
+    "message": "df",
+    "userId": "698c87e41538c50591ea185f",
+    "status": "unread",
+    "createdAt": "2026-03-02T06:09:53.706Z"
+  },
+  {
+    "_id": "msg_1772604273264_oee8ah3p9",
+    "name": "natesh",
+    "email": "n@gmail.com",
+    "subject": "Greetings",
+    "message": "Hi",
+    "userId": "698c87e41538c50591ea185f",
+    "status": "unread",
+    "createdAt": "2026-03-04T06:04:33.264Z"
+  },
+  {
+    "_id": "msg_1773051786781_6coq7qd1h",
+    "name": "bs",
+    "email": "bsp@gmail.com",
+    "subject": "about accident",
+    "message": "...",
+    "userId": "698c87e41538c50591ea185f",
+    "status": "unread",
+    "createdAt": "2026-03-09T10:23:06.781Z"
+  },
+  {
+    "_id": "msg_1774416383722_vci50mf62",
+    "name": "nithilan",
+    "email": "n@gmail.com",
+    "subject": "Enquiry",
+    "message": "i want somoe info About the incident i reported",
+    "userId": "698c87e41538c50591ea185f",
+    "status": "unread",
+    "createdAt": "2026-03-25T05:26:23.722Z"
+  }
+]

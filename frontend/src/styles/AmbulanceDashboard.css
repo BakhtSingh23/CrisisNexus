@@ -1,0 +1,431 @@
+/* Ambulance Dashboard Styles */
+
+.ambulance-dashboard {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--gradient-header);
+  padding: 30px;
+  border-radius: 12px;
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.header-content h1 {
+  margin: 0 0 5px 0;
+  font-size: 32px;
+  color: white;
+  font-weight: 700;
+}
+
+.header-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.error-message {
+  background: var(--notif-error-bg);
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  color: var(--red);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.loading-container {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted, #555870);
+}
+
+.map-section {
+  margin-bottom: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.ambulance-list {
+  background: var(--card-bg, #1a1d2e);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border, #262940);
+}
+
+.ambulance-list h2 {
+  margin: 0 0 20px 0;
+  font-size: 24px;
+  color: var(--text-primary, #e8eaf6);
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent, #6c47ff);
+  padding-bottom: 10px;
+}
+
+.ambulance-card {
+  background: var(--bg-deep, #0d0f17);
+  border: 1px solid var(--card-border, #262940);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.ambulance-card:hover {
+  background: var(--hover-bg);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.ambulance-card.selected {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-header strong {
+  font-size: 18px;
+  color: var(--text-primary, #e8eaf6);
+  font-weight: 600;
+}
+
+.card-header .status {
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.card-body {
+  font-size: 14px;
+  color: var(--text-secondary, #8b8fa8);
+}
+
+.card-body div {
+  margin-bottom: 4px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: var(--card-bg, #1a1d2e);
+  border-radius: 12px;
+  border: 1px solid var(--card-border, #262940);
+  box-shadow: 0 24px 48px var(--shadow-color);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--card-border, #262940);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-primary, #e8eaf6);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-muted, #555870);
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary, #e8eaf6);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detail-row .label {
+  font-weight: 600;
+  color: var(--text-secondary, #8b8fa8);
+  min-width: 140px;
+  font-size: 14px;
+}
+
+.detail-row .value {
+  color: var(--text-primary, #e8eaf6);
+  font-size: 14px;
+  flex: 1;
+}
+
+.detail-row .value.status-responding,
+.detail-row .value.status-in-transit {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.detail-row .value.status-idle {
+  color: var(--text-muted);
+}
+
+.detail-row .value.status-on-scene {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--card-border, #262940);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent, #6c47ff);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover, #7d5bff);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ambulance-dashboard {
+    padding: 12px;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-height: 95vh;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .detail-row .label {
+    min-width: auto;
+  }
+}
+
+/* =========================================
+   DEMO SIMULATION STYLES
+   ========================================= */
+
+/* Pulsing animation for demo incident markers */
+@keyframes demoPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* Global class used inside Leaflet divIcon HTML */
+:global(.demo-pulse),
+.demo-pulse {
+  animation: demoPulse 1.4s infinite;
+  border-radius: 50%;
+}
+
+/* Simulate Incident button */
+.demo-simulate-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+  letter-spacing: 0.3px;
+}
+
+.demo-simulate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+}
+
+.demo-simulate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ETA overlay */
+.demo-eta-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.demo-eta-card {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  border-radius: 10px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e2e8f0;
+  font-size: 14px;
+  min-width: 200px;
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.demo-eta-icon {
+  font-size: 20px;
+}
+
+.demo-eta-label {
+  font-weight: 700;
+  color: #93c5fd;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.demo-eta-time {
+  font-size: 22px;
+  font-weight: 800;
+  color: #60a5fa;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-eta-bar {
+  flex: 1;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.demo-eta-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #22d3ee);
+  border-radius: 3px;
+  transition: width 0.8s linear;
+}
+
+/* Arrival banner */
+.demo-arrival-banner {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 8px;
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Ensure map-section is position:relative for overlay positioning */
+.map-section {
+  position: relative;
+}

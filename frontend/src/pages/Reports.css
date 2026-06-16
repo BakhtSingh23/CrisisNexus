@@ -1,0 +1,128 @@
+﻿.reports-page {
+  padding: 0;
+}
+
+.reports-page h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  color: var(--text-secondary, #8b8fa8);
+  margin-bottom: 2rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted, #555870);
+  padding: 2rem;
+}
+
+/* Incident list - matches dashboard style */
+.incidents-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.incident-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--card-border, #262940);
+}
+
+.incident-item:last-child {
+  border-bottom: none;
+}
+
+.incident-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.incident-type {
+  font-weight: 600;
+  color: var(--text-primary, #e8eaf6);
+  font-size: 0.95rem;
+}
+
+.incident-time {
+  font-size: 0.8rem;
+  color: var(--text-muted, #555870);
+}
+
+.incident-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  background: var(--accent-light);
+}
+
+.incident-status.reported { color: var(--blue); background: rgba(79,195,247,0.12); }
+.incident-status.accepted { color: var(--yellow); background: rgba(255,209,102,0.12); }
+.incident-status.in-progress { color: var(--yellow); background: rgba(255,209,102,0.12); }
+.incident-status.completed { color: var(--green); background: rgba(0,210,106,0.12); }
+.incident-status.resolved { color: var(--green); background: rgba(0,210,106,0.12); }
+
+.incidents-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.incidents-table thead {
+  background-color: var(--bg-deep, #0d0f17);
+  border-bottom: 2px solid var(--card-border, #262940);
+}
+
+.incidents-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary, #e8eaf6);
+}
+
+.incidents-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--card-border, #262940);
+}
+
+.incidents-table tbody tr:hover {
+  background-color: var(--bg-deep, #0d0f17);
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+}
+
+.badge-low {
+  background-color: var(--green);
+}
+
+.badge-medium {
+  background-color: var(--yellow);
+}
+
+.badge-high {
+  background-color: var(--red);
+}
+
+.badge-critical {
+  background-color: var(--accent);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary, #8b8fa8);
+  padding: 2rem;
+}
+

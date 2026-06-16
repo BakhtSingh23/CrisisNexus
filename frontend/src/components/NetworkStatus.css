@@ -1,0 +1,229 @@
+/**
+ * Network Status Styles
+ */
+
+/* ================================================
+   NETWORK STATUS ALERT
+   ================================================ */
+
+.network-status {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: slideDown 0.3s ease-out;
+  transition: all 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.network-status.offline {
+  background: var(--network-offline-bg);
+  border-bottom: 2px solid var(--network-offline-border);
+  box-shadow: 0 2px 8px var(--shadow-color, rgba(0, 0, 0, 0.1));
+}
+
+.network-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.network-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  animation: pulse-icon 2s infinite;
+}
+
+@keyframes pulse-icon {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.network-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.network-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--network-title);
+  margin: 0;
+}
+
+.network-message {
+  font-size: 12px;
+  color: var(--network-message);
+  margin: 0;
+}
+
+/* ================================================
+   NETWORK STATUS INDICATOR
+   ================================================ */
+
+.network-status-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg, white);
+  border: 1px solid var(--card-border, transparent);
+  border-radius: 20px;
+  box-shadow: 0 2px 8px var(--shadow-color, rgba(0, 0, 0, 0.1));
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green, #48bb78);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(72, 187, 120, 0);
+  }
+}
+
+/* ================================================
+   NETWORK BANNER
+   ================================================ */
+
+.network-banner {
+  padding: 16px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.offline-banner {
+  background: var(--notif-error-bg, #fef2f2);
+  border: 2px solid var(--notif-error-border, #fecaca);
+}
+
+.banner-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.banner-message h3 {
+  margin: 0 0 4px 0;
+  color: var(--network-title, #991b1b);
+  font-size: 16px;
+}
+
+.banner-message p {
+  margin: 0;
+  color: var(--network-message, #7f1d1d);
+  font-size: 13px;
+}
+
+/* ================================================
+   NETWORK CHECK FALLBACK
+   ================================================ */
+
+.network-check-fallback {
+  padding: 24px;
+  text-align: center;
+  background: var(--input-bg, #f7fafc);
+  border: 1px solid var(--card-border, #cbd5e0);
+  border-radius: 8px;
+  color: var(--text-secondary, #718096);
+}
+
+.network-check-fallback p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ================================================
+   RESPONSIVE DESIGN
+   ================================================ */
+
+@media (max-width: 600px) {
+  .network-status {
+    padding: 10px 16px;
+    top: auto;
+    bottom: 0;
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .network-content {
+    width: 100%;
+  }
+
+  .network-title {
+    font-size: 13px;
+  }
+
+  .network-message {
+    font-size: 11px;
+  }
+
+  .network-status-indicator {
+    bottom: 16px;
+    right: 16px;
+    display: none;
+  }
+
+  .network-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .banner-icon {
+    font-size: 20px;
+  }
+}

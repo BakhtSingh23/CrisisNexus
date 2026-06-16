@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ambulance Dashboard Test</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', sans-serif; }
+        
+        /* Inline styles matching AmbulanceDashboard.jsx */
+        .ambulance-dashboard { 
+            min-height: 100vh; 
+            background: '#f3f4f6'; 
+            padding: '20px' 
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-header h1 {
+            margin: 0 0 5px 0;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .dashboard-header p {
+            margin: 0;
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+        }
+        
+        .ambulance-list {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ambulance-list h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #1f2937;
+            font-weight: 600;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .ambulance-card {
+            cursor: pointer;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .ambulance-card:hover {
+            border-color: #667eea;
+            background: #dbeafe;
+        }
+        
+        .ambulance-card.selected {
+            background: #dbeafe;
+            border-color: #667eea;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .card-header strong {
+            font-size: 18px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .status {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .card-body {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow: auto;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .modal-close {
+            border: none;
+            background: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .detail-row .label {
+            font-weight: 600;
+            color: #4b5563;
+        }
+        
+        .detail-row .value {
+            color: #374151;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+        }
+        
+        .debug-box {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #1f2937;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // Simulate React component rendering
+        class AmbulanceDashboard {
+            constructor() {
+                this.ambulances = [
+                    {
+                        _id: 'demo_amb_001',
+                        vehicleIdentifier: 'AMB-001',
+                        status: 'idle',
+                        vehicleType: 'advanced',
+                        currentLocation: { address: 'Times Square, New York', latitude: 40.73061, longitude: -73.935242 },
+                        position: [40.73061, -73.935242],
+                    },
+                    {
+                        _id: 'demo_amb_002',
+                        vehicleIdentifier: 'AMB-002',
+                        status: 'responding',
+                        vehicleType: 'basic',
+                        currentLocation: { address: 'Manhattan, New York', latitude: 40.7128, longitude: -74.006 },
+                        position: [40.7128, -74.006],
+                    },
+                    {
+                        _id: 'demo_amb_003',
+                        vehicleIdentifier: 'AMB-003',
+                        status: 'in-transit',
+                        vehicleType: 'critical-care',
+                        currentLocation: { address: 'Central Park, New York', latitude: 40.7614, longitude: -73.9857 },
+                        position: [40.7614, -73.9857],
+                    },
+                    {
+                        _id: 'demo_amb_004',
+                        vehicleIdentifier: 'AMB-004',
+                        status: 'idle',
+                        vehicleType: 'basic',
+                        currentLocation: { address: 'Upper West Side, New York', latitude: 40.7649, longitude: -73.9776 },
+                        position: [40.7649, -73.9776],
+                    },
+                    {
+                        _id: 'demo_amb_005',
+                        vehicleIdentifier: 'AMB-005',
+                        status: 'available',
+                        vehicleType: 'advanced',
+                        currentLocation: { address: 'Midtown East, New York', latitude: 40.7505, longitude: -73.9626 },
+                        position: [40.7505, -73.9626],
+                    },
+                ];
+                
+                this.selectedAmbulanceId = null;
+                this.showDetailModal = false;
+                this.selectedAmbulance = null;
+                
+                this.init();
+            }
+            
+            init() {
+                this.render();
+                this.attachEventListeners();
+            }
+            
+            attachEventListeners() {
+                document.querySelectorAll('.ambulance-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const id = e.currentTarget.getAttribute('data-id');
+                        this.handleMarkerClick(id);
+                    });
+                });
+                
+                const modal = document.getElementById('modal');
+                if (modal) {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            this.handleCloseModal();
+                        }
+                    });
+                }
+                
+                const closeBtn = document.querySelector('.modal-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => this.handleCloseModal());
+                }
+                
+                const closeButton = document.querySelector('.btn');
+                if (closeButton) {
+                    closeButton.addEventListener('click', () => this.handleCloseModal());
+                }
+            }
+            
+            handleMarkerClick(id) {
+                console.log('🔍 Ambulance clicked:', id);
+                const ambulance = this.ambulances.find(a => a._id === id);
+                if (ambulance) {
+                    this.selectedAmbulance = ambulance;
+                    this.selectedAmbulanceId = id;
+                    this.showDetailModal = true;
+                    this.render();
+                    this.attachEventListeners();
+                }
+            }
+            
+            handleCloseModal() {
+                console.log('❌ Closing modal');
+                this.showDetailModal = false;
+                this.selectedAmbulance = null;
+                this.selectedAmbulanceId = null;
+                this.render();
+                this.attachEventListeners();
+            }
+            
+            render() {
+                const app = document.getElementById('app');
+                
+                let modalHTML = '';
+                if (this.showDetailModal && this.selectedAmbulance) {
+                    modalHTML = `
+                        <div class="modal-overlay" id="modal">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2>${this.selectedAmbulance.vehicleIdentifier || this.selectedAmbulance._id} Details</h2>
+                                    <button class="modal-close">✕</button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="detail-row">
+                                        <span class="label">Status:</span>
+                                        <span class="value">${this.selectedAmbulance.status || 'Unknown'}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="label">Type:</span>
+                                        <span class="value">${this.selectedAmbulance.vehicleType || 'Standard'}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="label">Vehicle ID:</span>
+                                        <span class="value">${this.selectedAmbulance.vehicleIdentifier || 'N/A'}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="label">Location:</span>
+                                        <span class="value">${this.selectedAmbulance.currentLocation?.address || 'Not available'}</span>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                const ambulanceCardsHTML = this.ambulances.map(amb => `
+                    <div class="ambulance-card ${amb._id === this.selectedAmbulanceId ? 'selected' : ''}" data-id="${amb._id}">
+                        <div class="card-header">
+                            <strong>${amb.vehicleIdentifier}</strong>
+                            <span class="status">${amb.status}</span>
+                        </div>
+                        <div class="card-body">
+                            <div>📍 Location: ${amb.currentLocation?.address || 'Unknown'}</div>
+                            <div>🎯 Assigned: ${amb.assignedIncidentId || 'None'}</div>
+                            <div>🚗 Type: ${amb.vehicleType || 'Standard'}</div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                app.innerHTML = `
+                    <div class="ambulance-dashboard">
+                        <div class="debug-box">
+                            Modal: ${this.showDetailModal ? '✅ OPEN' : '❌ CLOSED'} | 
+                            Selected: ${this.selectedAmbulance ? '✅' : '❌'} | 
+                            Count: ${this.ambulances.length}
+                        </div>
+                        
+                        <div class="dashboard-header">
+                            <h1>🚑 Ambulance Dashboard</h1>
+                            <p>Live ambulance tracking and assignments</p>
+                        </div>
+                        
+                        <div class="ambulance-list">
+                            <h2>Active Ambulances (${this.ambulances.length})</h2>
+                            ${ambulanceCardsHTML}
+                        </div>
+                    </div>
+                    ${modalHTML}
+                `;
+            }
+        }
+        
+        // Initialize dashboard
+        const dashboard = new AmbulanceDashboard();
+        
+        // Test logging
+        console.log('✅ Ambulance Dashboard Test Page Loaded');
+        console.log('📋 Ambulances:', dashboard.ambulances);
+        console.log('💡 Click on any ambulance card to open the modal');
+    </script>
+</body>
+</html>

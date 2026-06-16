@@ -1,0 +1,73 @@
+.notification-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  max-width: 400px;
+}
+
+.notification {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--notif-base-bg);
+  box-shadow: var(--notif-base-shadow);
+  animation: slideIn 0.3s ease-out;
+  transition: background-color 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.notification-info {
+  border-left: 4px solid var(--notif-info-border);
+  background-color: var(--notif-info-bg);
+  color: var(--notif-info-text);
+}
+
+.notification-success {
+  border-left: 4px solid var(--notif-success-border);
+  background-color: var(--notif-success-bg);
+  color: var(--notif-success-text);
+}
+
+.notification-warning {
+  border-left: 4px solid var(--notif-warning-border);
+  background-color: var(--notif-warning-bg);
+  color: var(--notif-warning-text);
+}
+
+.notification-error {
+  border-left: 4px solid var(--notif-error-border);
+  background-color: var(--notif-error-bg);
+  color: var(--notif-error-text);
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: currentColor;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-close:hover {
+  opacity: 0.7;
+}

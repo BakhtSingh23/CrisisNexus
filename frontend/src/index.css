@@ -1,0 +1,231 @@
+/* ============================================
+   CRISISNEXUS — THEME SYSTEM
+   ============================================ */
+
+/* ===== DARK THEME (Default) ===== */
+:root,
+[data-theme="dark"] {
+  /* Core palette */
+  --bg-deep:      #0d0f17;
+  --sidebar-bg:   #13151f;
+  --card-bg:      #1a1d2e;
+  --card-border:  #262940;
+  --input-bg:     #1e2135;
+
+  /* Accent */
+  --accent:        #6c47ff;
+  --accent-hover:  #7d5bff;
+  --accent-light:  rgba(108, 71, 255, 0.18);
+  --accent-glow:   rgba(108, 71, 255, 0.35);
+
+  /* Text */
+  --text-primary:   #e8eaf6;
+  --text-secondary: #8b8fa8;
+  --text-muted:     #555870;
+
+  /* Status colors */
+  --green:  #00d26a;
+  --red:    #ff4d6d;
+  --yellow: #ffd166;
+  --blue:   #4fc3f7;
+
+  /* Semantic / extended */
+  --overlay-bg:      rgba(0, 0, 0, 0.55);
+  --hover-bg:        rgba(108, 71, 255, 0.10);
+  --hover-border:    rgba(108, 71, 255, 0.30);
+  --shadow-color:    rgba(0, 0, 0, 0.40);
+  --shadow-lg:       0 16px 48px rgba(0, 0, 0, 0.5);
+  --gradient-header: linear-gradient(135deg, #6c47ff 0%, #a855f7 100%);
+  --gradient-hero:   linear-gradient(135deg, #1e1648 0%, #2e2060 50%, #3a2872 100%);
+  --scrollbar-thumb: #2a2d3e;
+  --scrollbar-hover: #3a3d50;
+
+  /* Notification colors */
+  --notif-info-bg:    rgba(59, 130, 246, 0.12);
+  --notif-info-border: #3b82f6;
+  --notif-info-text:  #93bbfd;
+  --notif-success-bg: rgba(0, 210, 106, 0.12);
+  --notif-success-border: #00d26a;
+  --notif-success-text: #6ee7a0;
+  --notif-warning-bg: rgba(255, 209, 102, 0.12);
+  --notif-warning-border: #ffd166;
+  --notif-warning-text: #ffd166;
+  --notif-error-bg:   rgba(255, 77, 109, 0.12);
+  --notif-error-border: #ff4d6d;
+  --notif-error-text: #ff8fa3;
+  --notif-base-bg:    var(--card-bg);
+  --notif-base-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+  /* Modal */
+  --modal-bg:        var(--card-bg);
+  --modal-border:    var(--card-border);
+  --modal-header-border: var(--card-border);
+  --modal-close:     var(--text-secondary);
+  --modal-close-hover: var(--text-primary);
+  --modal-shadow:    0 20px 60px rgba(0, 0, 0, 0.5);
+
+  /* Error boundary */
+  --error-bg:        linear-gradient(135deg, #1e1648 0%, #2e2060 100%);
+  --error-card-bg:   var(--card-bg);
+  --error-title:     var(--text-primary);
+  --error-desc:      var(--text-secondary);
+  --error-details-bg: var(--input-bg);
+  --error-details-border: var(--card-border);
+  --error-stack-bg:  #0d0f17;
+  --error-stack-text: #68d391;
+
+  /* Network status */
+  --network-offline-bg:    rgba(255, 77, 109, 0.12);
+  --network-offline-border: rgba(255, 77, 109, 0.4);
+  --network-title:   #ff8fa3;
+  --network-message: #ff4d6d;
+
+  /* Loading */
+  --spinner-ring:    var(--accent);
+  --spinner-msg:     var(--text-secondary);
+  --loading-overlay-bg: rgba(0, 0, 0, 0.5);
+
+  /* Toggle switch (Settings) */
+  --toggle-bg:       #333654;
+  --toggle-active:   var(--accent);
+  --disabled-input:  rgba(30, 33, 53, 0.5);
+
+  /* Legacy compat */
+  --primary-color: #6c47ff;
+  --secondary-color: #6c47ff;
+  --danger-color: #ff4d6d;
+  --success-color: #00d26a;
+  --warning-color: #ffd166;
+  --text-color: #e8eaf6;
+  --bg-color: #0d0f17;
+  --border-color: #262940;
+
+  color-scheme: dark;
+}
+
+/* ===== LIGHT THEME ===== */
+[data-theme="light"] {
+  /* Core palette — clean, professional emergency response feel */
+  --bg-deep:      #f0f4f8;
+  --sidebar-bg:   #ffffff;
+  --card-bg:      #ffffff;
+  --card-border:  #e2e8f0;
+  --input-bg:     #f7f9fc;
+
+  /* Accent — deeper indigo for authority & trust */
+  --accent:        #4f46e5;
+  --accent-hover:  #4338ca;
+  --accent-light:  rgba(79, 70, 229, 0.10);
+  --accent-glow:   rgba(79, 70, 229, 0.20);
+
+  /* Text — high contrast for readability */
+  --text-primary:   #1e293b;
+  --text-secondary: #64748b;
+  --text-muted:     #94a3b8;
+
+  /* Status colors — vivid for emergency clarity */
+  --green:  #16a34a;
+  --red:    #dc2626;
+  --yellow: #d97706;
+  --blue:   #2563eb;
+
+  /* Semantic / extended */
+  --overlay-bg:      rgba(15, 23, 42, 0.40);
+  --hover-bg:        rgba(79, 70, 229, 0.06);
+  --hover-border:    rgba(79, 70, 229, 0.25);
+  --shadow-color:    rgba(0, 0, 0, 0.06);
+  --shadow-lg:       0 16px 48px rgba(0, 0, 0, 0.08);
+  --gradient-header: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --gradient-hero:   linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%);
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-hover: #94a3b8;
+
+  /* Notification colors */
+  --notif-info-bg:    #eff6ff;
+  --notif-info-border: #3b82f6;
+  --notif-info-text:  #1e40af;
+  --notif-success-bg: #f0fdf4;
+  --notif-success-border: #16a34a;
+  --notif-success-text: #166534;
+  --notif-warning-bg: #fffbeb;
+  --notif-warning-border: #d97706;
+  --notif-warning-text: #92400e;
+  --notif-error-bg:   #fef2f2;
+  --notif-error-border: #dc2626;
+  --notif-error-text: #991b1b;
+  --notif-base-bg:    #ffffff;
+  --notif-base-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  /* Modal */
+  --modal-bg:        #ffffff;
+  --modal-border:    #e2e8f0;
+  --modal-header-border: #f1f5f9;
+  --modal-close:     #94a3b8;
+  --modal-close-hover: #1e293b;
+  --modal-shadow:    0 20px 60px rgba(0, 0, 0, 0.12);
+
+  /* Error boundary */
+  --error-bg:        linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --error-card-bg:   #ffffff;
+  --error-title:     #1e293b;
+  --error-desc:      #64748b;
+  --error-details-bg: #f8fafc;
+  --error-details-border: #e2e8f0;
+  --error-stack-bg:  #1e293b;
+  --error-stack-text: #68d391;
+
+  /* Network status */
+  --network-offline-bg:    #fef2f2;
+  --network-offline-border: #fca5a5;
+  --network-title:   #dc2626;
+  --network-message: #991b1b;
+
+  /* Loading */
+  --spinner-ring:    var(--accent);
+  --spinner-msg:     var(--text-secondary);
+  --loading-overlay-bg: rgba(255, 255, 255, 0.7);
+
+  /* Toggle switch (Settings) */
+  --toggle-bg:       #cbd5e1;
+  --toggle-active:   var(--accent);
+  --disabled-input:  rgba(241, 245, 249, 0.8);
+
+  /* Legacy compat */
+  --primary-color: #4f46e5;
+  --secondary-color: #4f46e5;
+  --danger-color: #dc2626;
+  --success-color: #16a34a;
+  --warning-color: #d97706;
+  --text-color: #1e293b;
+  --bg-color: #f0f4f8;
+  --border-color: #e2e8f0;
+
+  color-scheme: light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  background-color: var(--bg-deep);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }

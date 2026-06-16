@@ -1,0 +1,1093 @@
+﻿/* ============================================
+   ROLE-BASED DASHBOARDS - DESIGN SYSTEM
+   ============================================ */
+
+:root {
+  --primary: #6c47ff;
+  --primary-light: #a78fff;
+  --primary-dark: #5030dd;
+  --secondary: #ff4d6d;
+  --success: #00d26a;
+  --success-light: #00d26a;
+  --warning: #ffd166;
+  --danger: #ff4d6d;
+  --info: #4fc3f7;
+  --dark: #e8eaf6;
+  --light: #1a1d2e;
+  --gray: #8b8fa8;
+  --gray-light: #555870;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  --primary: #4f46e5;
+  --primary-light: #818cf8;
+  --primary-dark: #4338ca;
+  --secondary: #dc2626;
+  --success: #16a34a;
+  --success-light: #22c55e;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --gray: #64748b;
+  --gray-light: #94a3b8;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.10);
+}
+
+/* ============================================
+   MAIN DASHBOARD CONTAINER
+   ============================================ */
+
+.role-dashboard {
+  padding: 0;
+  min-height: 100%;
+  background: transparent;
+}
+
+.dashboard-header {
+  margin-bottom: 32px;
+  color: white;
+  position: relative;
+  z-index: 10;
+  background: var(--gradient-header);
+  padding: 32px 36px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px var(--accent-glow, rgba(108,71,255,0.25));
+  transition: background 0.3s ease;
+}
+
+.dashboard-header h1 {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.dashboard-header p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  font-weight: 500;
+}
+
+/* Welcome Card */
+.welcome-card {
+  margin-bottom: 40px;
+}
+
+.welcome-card .card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.welcome-card .card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #6c47ff 0%, #a855f7 100%);
+}
+
+.welcome-content {
+  padding: 32px;
+}
+
+.welcome-content h2 {
+  color: var(--text-primary, #e8eaf6);
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.welcome-content p {
+  color: var(--text-secondary, #8b8fa8);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Dashboard Grids */
+.stats-row,
+.metrics-grid,
+.status-grid,
+.capacity-grid,
+.dashboard-grid {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stats-row {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.metrics-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.status-grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.capacity-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.dashboard-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* ============================================
+   STAT CARDS
+   ============================================ */
+
+.stat-card {
+  background: var(--card-bg, #1a1d2e);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--primary-light);
+}
+
+.stat-card h4 {
+  color: var(--gray);
+  font-size: 12px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.stat-number {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--primary-light);
+  margin: 12px 0;
+  letter-spacing: -1px;
+}
+
+.stat-number.success {
+  color: var(--success);
+}
+
+.stat-number.warning {
+  color: var(--warning);
+}
+
+.stat-number.danger {
+  color: var(--danger);
+}
+
+.stat-card p {
+  color: var(--gray-light);
+  font-size: 13px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Metric Cards */
+.metric-card {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  border: 1px solid var(--card-border);
+}
+
+.metric-card:hover {
+  border-color: var(--primary-light);
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.metric-card h4 {
+  color: var(--gray);
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.metric-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 12px 0;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.metric-detail {
+  font-size: 13px;
+  color: var(--gray-light);
+  font-weight: 500;
+}
+
+/* Action Cards */
+.action-card,
+.control-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--card-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-card::before,
+.control-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.action-card:hover,
+.control-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--primary-light);
+}
+
+.action-card:hover::before,
+.control-card:hover::before {
+  transform: scaleX(1);
+}
+
+.card-icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.action-card h3,
+.control-card h3 {
+  color: var(--dark);
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.action-card p,
+.control-card p {
+  color: var(--gray);
+  font-size: 13px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  line-height: 1.6;
+}
+
+/* Status Indicator */
+.status-card {
+  background: var(--card-bg, #1a1d2e);
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  border: 2px solid #f0f4f8;
+}
+
+.status-card:hover {
+  border-color: var(--info);
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.status-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-card.available .status-indicator {
+  background: var(--success);
+  box-shadow: 0 0 16px rgba(17, 153, 142, 0.5);
+}
+
+.status-card.busy .status-indicator {
+  background: var(--warning);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+}
+
+.status-card.offline .status-indicator {
+  background: var(--danger);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
+}
+
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.status-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 8px 0;
+}
+
+.status-card p {
+  color: var(--gray-light);
+  font-size: 12px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ============================================
+   LISTS AND TABLES
+   ============================================ */
+
+/* Incidents List */
+.incidents-list,
+.calls-list,
+.incoming-list {
+  margin-top: 16px;
+}
+
+.incident-item,
+.call-item,
+.patient-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--card-border, #262940);
+  background: var(--card-bg, #1a1d2e);
+  margin-bottom: 8px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.incident-item:last-child,
+.call-item:last-child,
+.patient-item:last-child {
+  border-bottom: none;
+}
+
+.incident-item:hover,
+.call-item:hover,
+.patient-item:hover {
+  background: rgba(108, 71, 255, 0.08);
+  border-left-color: var(--primary-light);
+  transform: translateX(4px);
+}
+
+.incident-info,
+.call-info,
+.patient-info {
+  flex: 1;
+}
+
+.incident-type,
+.call-type,
+.patient-type {
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.incident-time,
+.call-address,
+.patient-ward {
+  font-size: 12px;
+  color: var(--gray-light);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.incident-status,
+.call-priority,
+.severity-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.incident-status.in-progress,
+.call-priority.high {
+  background: rgba(255, 209, 102, 0.15);
+  color: #ffd166;
+}
+
+.incident-status.completed {
+  background: rgba(0, 210, 106, 0.15);
+  color: #00d26a;
+}
+
+.call-priority.critical {
+  background: rgba(255, 77, 109, 0.15);
+  color: #ff4d6d;
+}
+
+.severity-badge.critical {
+  background: rgba(255, 77, 109, 0.15);
+  color: #ff4d6d;
+}
+
+.severity-badge.high {
+  background: rgba(255, 209, 102, 0.15);
+  color: #ffd166;
+}
+
+.severity-badge.medium {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.call-eta {
+  font-weight: 700;
+  color: var(--primary-light);
+  font-size: 13px;
+}
+
+.call-icon {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+}
+
+.call-item {
+  padding: 16px;
+  background: var(--card-bg, #1a1d2e);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--primary-light);
+}
+
+.eta-badge {
+  background: rgba(79, 195, 247, 0.15);
+  color: #4fc3f7;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Table */
+.incidents-table {
+  background: var(--card-bg, #1a1d2e);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 2fr 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-deep, #0d0f17);
+  font-weight: 700;
+  color: var(--gray);
+  border-bottom: 2px solid var(--card-border, #262940);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 2fr 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid var(--card-border, #262940);
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:hover {
+  background: rgba(108, 71, 255, 0.07);
+}
+
+.col-type {
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 14px;
+}
+
+.col-severity {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.col-severity.severity-critical {
+  background: rgba(255, 77, 109, 0.15);
+  color: #ff4d6d;
+}
+
+.col-severity.severity-high {
+  background: rgba(255, 209, 102, 0.15);
+  color: #ffd166;
+}
+
+.col-severity.severity-medium {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.col-location {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.col-ambulances {
+  color: var(--primary-light);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.col-action {
+  text-align: right;
+}
+
+.col-action button {
+  padding: 6px 12px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 11px;
+  transition: all 0.3s ease;
+}
+
+.col-action button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Capacity Bar */
+.capacity-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.capacity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success) 0%, var(--success-light) 100%);
+  transition: width 0.4s ease;
+  border-radius: 10px;
+}
+
+.capacity-fill.warning {
+  background: linear-gradient(90deg, var(--warning) 0%, #fbbf24 100%);
+}
+
+.capacity-fill.danger {
+  background: linear-gradient(90deg, var(--danger) 0%, #f87171 100%);
+}
+
+.capacity-info {
+  font-size: 12px;
+  color: var(--gray-light);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--gray-light);
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* Recent/Incoming Cards */
+.recent-card,
+.calls-card,
+.incoming-card,
+.incidents-table-card {
+  background: var(--card-bg, #1a1d2e);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 32px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.recent-card:hover,
+.calls-card:hover,
+.incoming-card:hover,
+.incidents-table-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.recent-card h3,
+.calls-card h3,
+.incoming-card h3,
+.incidents-table-card h3 {
+  color: var(--dark);
+  margin-bottom: 24px;
+  font-size: 20px;
+  border-bottom: 2px solid #f0f4f8;
+  padding-bottom: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.recent-card .card,
+.calls-card .card,
+.incoming-card .card,
+.incidents-table-card .card {
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+}
+
+/* ============================================
+   ROLE-SPECIFIC STYLES
+   ============================================ */
+
+/* Citizen Dashboard */
+.citizen-dashboard {
+  background: transparent;
+}
+
+.citizen-dashboard .dashboard-header {
+  background: linear-gradient(135deg, #1e1648 0%, #2e2060 40%, #3a2872 100%);
+  border-bottom: 1px solid rgba(108, 71, 255, 0.25);
+  box-shadow: 0 4px 24px rgba(58, 40, 114, 0.35);
+}
+
+/* Authority Dashboard */
+.authority-dashboard {
+  background: transparent;
+}
+
+.authority-dashboard .dashboard-header {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Paramedic Dashboard */
+.paramedic-dashboard {
+  background: transparent;
+}
+
+.paramedic-dashboard .dashboard-header {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* Hospital Dashboard */
+.hospital-dashboard {
+  background: transparent;
+}
+
+.hospital-dashboard .dashboard-header {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1280px) {
+  .stats-row,
+  .metrics-grid,
+  .status-grid,
+  .capacity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 1.2fr 0.8fr 1.5fr 0.8fr 0.8fr;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .role-dashboard {
+    padding: 32px 24px;
+  }
+
+  .stats-row,
+  .metrics-grid,
+  .status-grid,
+  .capacity-grid,
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 1fr 0.8fr 1.2fr 0.8fr 0.8fr;
+    gap: 12px;
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .role-dashboard {
+    padding: 24px 16px;
+  }
+
+  .dashboard-header {
+    margin-bottom: 32px;
+    padding: 24px 16px !important;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .dashboard-header p {
+    font-size: 0.95rem;
+  }
+
+  .stats-row,
+  .metrics-grid,
+  .status-grid,
+  .capacity-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card h4,
+  .metric-card h4 {
+    font-size: 10px;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  .metric-value {
+    font-size: 1.8rem;
+  }
+
+  .action-card,
+  .control-card {
+    padding: 24px 16px;
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 8px;
+  }
+
+  .col-type,
+  .col-severity,
+  .col-location,
+  .col-ambulances,
+  .col-action {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+  }
+
+  .col-type::before {
+    content: 'Type:';
+    font-weight: 700;
+    color: var(--gray-light);
+  }
+
+  .col-severity::before {
+    content: 'Severity:';
+    font-weight: 700;
+    color: var(--gray-light);
+  }
+
+  .col-location::before {
+    content: 'Location:';
+    font-weight: 700;
+    color: var(--gray-light);
+  }
+
+  .col-ambulances::before {
+    content: 'Ambulances:';
+    font-weight: 700;
+    color: var(--gray-light);
+  }
+
+  .incident-item,
+  .call-item,
+  .patient-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .recent-card h3,
+  .calls-card h3,
+  .incoming-card h3,
+  .incidents-table-card h3 {
+    font-size: 18px;
+  }
+
+  .welcome-content h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-dashboard {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    padding: 24px 16px !important;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-header p {
+    font-size: 0.85rem;
+  }
+
+  .stat-number {
+    font-size: 1.8rem;
+  }
+
+  .metric-value {
+    font-size: 1.5rem;
+  }
+
+  .action-card,
+  .control-card {
+    padding: 20px 12px;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .recent-card,
+  .calls-card,
+  .incoming-card,
+  .incidents-table-card {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .col-action button {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .incident-status,
+  .call-priority,
+  .severity-badge {
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+}
+
+.dashboard-grid h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary, #e8eaf6);
+  font-size: 1.125rem;
+}
+
+.dashboard-grid p {
+  color: var(--text-secondary, #8b8fa8);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.dashboard-grid .stat {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-primary, #e8eaf6);
+  margin-bottom: 1rem;
+  color: var(--secondary-color);
+}
+
+.dashboard-grid button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ============================================
+   CRITICAL CARD GLOW & PULSE EFFECTS
+   ============================================ */
+
+.metric-card.danger {
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: dangerGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes dangerGlow {
+  0%, 100% {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+  }
+  50% {
+    box-shadow: 0 10px 40px rgba(239, 68, 68, 0.25), 0 0 0 1px rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+}
+
+.metric-card.danger .metric-value {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metric-card.warning {
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.metric-card.warning .metric-value {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metric-card.success .metric-value {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Stat number animations */
+.metric-value,
+.stat-number {
+  transition: all 0.3s ease;
+}
+
+/* Dashboard header animated gradient */
+.dashboard-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 40%, #667eea 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Hover lift effect on all dashboard cards */
+.action-card:hover,
+.control-card:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* Shimmer loading effect skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+

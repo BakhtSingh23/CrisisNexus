@@ -1,0 +1,6 @@
+/* App.css – minimal overrides, main styles in index.css + styles/Layout.css */
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+}
