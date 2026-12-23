@@ -19,3 +19,7 @@ npm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Runtime data written by the JSON fallback store (backend/utils/jsonDatabase.js).
+# These files hold real user records and password hashes once the app runs.
+backend/data/*.json
